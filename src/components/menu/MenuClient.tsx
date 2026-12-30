@@ -3,20 +3,18 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
-import { Info, MessageCircle } from "lucide-react";
+import { Info, MessageCircle, Minus, Plus } from "lucide-react";
 import { MENU_ITEMS, type MenuCategory } from "@/data/menu";
 import { UI_COPY } from "@/data/site";
+import { useCart } from "@/lib/cart-context";
 import { useLanguage } from "@/lib/language-context";
-import {
-  buildWhatsAppUrl,
-  getGeneralOrderMessage,
-  getItemOrderMessage,
-} from "@/lib/whatsapp";
+import { buildWhatsAppUrl, getGeneralOrderMessage } from "@/lib/whatsapp";
 
 type FilterValue = "all" | MenuCategory;
 
 export function MenuClient() {
   const { locale } = useLanguage();
+  const { addItem, updateQuantity, getItemQuantity } = useCart();
   const [activeCategory, setActiveCategory] = useState<FilterValue>("all");
 
   const filterTabs: { id: FilterValue; label: string }[] = [
@@ -166,17 +164,44 @@ export function MenuClient() {
                         ? UI_COPY.menuPage.categories.coffee[locale]
                         : UI_COPY.menuPage.categories.food[locale]}
                     </span>
-                    <a
-                      href={buildWhatsAppUrl(
-                        getItemOrderMessage(item.name, item.priceLabel, locale)
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-olive-soft px-3 py-1.5 text-xs font-semibold text-olive transition-colors hover:bg-olive hover:text-warm-white"
-                    >
-                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>{UI_COPY.menuPage.orderItem[locale]}</span>
-                    </a>
+                    {(() => {
+                      const qty = getItemQuantity(item.id);
+                      if (qty > 0) {
+                        return (
+                          <div className="inline-flex items-center rounded-full border border-olive/30 bg-olive-soft p-0.5">
+                            <button
+                              type="button"
+                              onClick={() => updateQuantity(item.id, qty - 1)}
+                              className="inline-flex h-6 w-6 items-center justify-center rounded-full text-olive transition-colors hover:bg-olive hover:text-warm-white cursor-pointer"
+                              aria-label={`${UI_COPY.cart.decreaseQty[locale]}: ${item.name}`}
+                            >
+                              <Minus className="h-3 w-3" aria-hidden="true" />
+                            </button>
+                            <span className="min-w-[22px] text-center text-xs font-semibold text-charcoal">
+                              {qty}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => updateQuantity(item.id, qty + 1)}
+                              className="inline-flex h-6 w-6 items-center justify-center rounded-full text-olive transition-colors hover:bg-olive hover:text-warm-white cursor-pointer"
+                              aria-label={`${UI_COPY.cart.increaseQty[locale]}: ${item.name}`}
+                            >
+                              <Plus className="h-3 w-3" aria-hidden="true" />
+                            </button>
+                          </div>
+                        );
+                      }
+                      return (
+                        <button
+                          type="button"
+                          onClick={() => addItem(item.id)}
+                          className="inline-flex items-center gap-1 rounded-full bg-olive-soft px-3.5 py-1.5 text-xs font-semibold text-olive transition-colors hover:bg-olive hover:text-warm-white cursor-pointer"
+                        >
+                          <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{UI_COPY.cart.addToCart[locale]}</span>
+                        </button>
+                      );
+                    })()}
                   </div>
                 </div>
               </motion.article>

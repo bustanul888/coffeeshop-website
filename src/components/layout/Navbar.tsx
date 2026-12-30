@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { Menu, MessageCircle, ShoppingBag, X } from "lucide-react";
 import { LogoMark } from "@/components/ui/LogoMark";
 import { UI_COPY, SITE_CONFIG } from "@/data/site";
+import { useCart } from "@/lib/cart-context";
 import { useLanguage } from "@/lib/language-context";
 import { buildWhatsAppUrl, getGeneralOrderMessage } from "@/lib/whatsapp";
 
@@ -21,6 +22,7 @@ const NAV_LINKS = [
 export function Navbar() {
   const pathname = usePathname();
   const { locale, setLocale } = useLanguage();
+  const { totalItems, openCart } = useCart();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -59,13 +61,13 @@ export function Navbar() {
           className="group flex items-center gap-2.5 text-charcoal focus:outline-none focus-visible:ring-2 focus-visible:ring-walnut rounded-md"
           onClick={() => setMobileOpen(false)}
         >
-          <LogoMark className="h-8 w-8 text-charcoal transition-transform duration-300 group-hover:scale-105" />
+          <LogoMark className="h-9 w-9 text-charcoal transition-transform duration-300 ease-out group-hover:rotate-6 group-hover:scale-105" />
           <div className="flex flex-col leading-none">
-            <span className="font-serif text-lg font-semibold tracking-tight text-charcoal sm:text-xl">
+            <span className="font-serif text-lg font-semibold italic tracking-tight text-charcoal sm:text-xl">
               {SITE_CONFIG.brandName}
             </span>
-            <span className="mt-0.5 text-[10px] font-medium uppercase tracking-[0.18em] text-walnut">
-              Kuta · Lombok
+            <span className="mt-1 text-[10px] font-medium tracking-[0.14em] text-walnut">
+              Kuta, Lombok
             </span>
           </div>
         </Link>
@@ -129,6 +131,20 @@ export function Navbar() {
             </button>
           </div>
 
+          <button
+            type="button"
+            onClick={openCart}
+            className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-soft-gray bg-cream-card text-charcoal transition-colors hover:border-walnut/50 hover:bg-sand-beige/60 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-walnut"
+            aria-label={UI_COPY.cart.openLabel[locale]}
+          >
+            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+            {totalItems > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-walnut px-1 text-[10px] font-bold text-warm-white">
+                {totalItems}
+              </span>
+            )}
+          </button>
+
           <a
             href={whatsappUrl}
             target="_blank"
@@ -141,7 +157,21 @@ export function Navbar() {
         </div>
 
         {/* Mobile Controls */}
-        <div className="flex items-center gap-2.5 lg:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
+          <button
+            type="button"
+            onClick={openCart}
+            className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-soft-gray bg-cream-card text-charcoal transition-colors hover:bg-sand-beige/60 cursor-pointer"
+            aria-label={UI_COPY.cart.openLabel[locale]}
+          >
+            <ShoppingBag className="h-4 w-4" aria-hidden="true" />
+            {totalItems > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-walnut px-1 text-[10px] font-bold text-warm-white">
+                {totalItems}
+              </span>
+            )}
+          </button>
+
           <a
             href={whatsappUrl}
             target="_blank"

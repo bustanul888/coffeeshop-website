@@ -19,11 +19,16 @@ export function Footer() {
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-2.5 text-charcoal">
-              <LogoMark className="h-8 w-8" />
-              <span className="font-serif text-xl font-semibold tracking-tight">
-                {SITE_CONFIG.brandName}
-              </span>
+            <Link href="/" className="group inline-flex items-center gap-2.5 text-charcoal">
+              <LogoMark className="h-9 w-9 transition-transform duration-300 ease-out group-hover:rotate-6 group-hover:scale-105" />
+              <div className="flex flex-col leading-none">
+                <span className="font-serif text-xl font-semibold italic tracking-tight">
+                  {SITE_CONFIG.brandName}
+                </span>
+                <span className="mt-1 text-[10px] font-medium tracking-[0.14em] text-walnut">
+                  Kuta, Lombok
+                </span>
+              </div>
             </Link>
             <p className="mt-4 font-serif text-lg italic text-walnut">
               {SITE_CONFIG.tagline}

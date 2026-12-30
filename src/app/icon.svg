@@ -1,0 +1,20 @@
+<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .bean-primary { fill: #292929; }
+    .bean-accent { fill: #966744; }
+    @media (prefers-color-scheme: dark) {
+      .bean-primary { fill: #F7F5F0; }
+      .bean-accent { fill: #C89268; }
+    }
+  </style>
+  <g transform="rotate(32 20 20)">
+    <path
+      class="bean-primary"
+      d="M18.5 4.9C10.6 6.5 6.8 12.8 6.8 20C6.8 27.2 10.6 33.5 18.5 35.1C25.0 27.0 12.0 13.0 18.5 4.9Z"
+    />
+    <path
+      class="bean-accent"
+      d="M21.5 35.1C29.4 33.5 33.2 27.2 33.2 20C33.2 12.8 29.4 6.5 21.5 4.9C15.0 13.0 28.0 27.0 21.5 35.1Z"
+    />
+  </g>
+</svg>

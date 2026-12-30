@@ -134,48 +134,40 @@ export function ContactClient() {
       {/* Map Placeholder + Direct Contact CTA */}
       <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8 lg:px-10">
         <div className="grid gap-8 lg:grid-cols-12">
-          {/* Architectural Styled Google Maps Embed Placeholder */}
+          {/* Interactive Google Maps Embed */}
           <Reveal className="lg:col-span-7">
-            <div className="relative flex min-h-[380px] flex-col items-center justify-center overflow-hidden rounded-[26px] border border-soft-gray bg-sand-beige/45 p-8 text-center sm:min-h-[430px]">
-              {/* Subtle architectural street grid lines */}
-              <div
-                className="pointer-events-none absolute inset-0 opacity-45"
-                style={{
-                  backgroundImage:
-                    "linear-gradient(to right, #D8D5CF 1px, transparent 1px), linear-gradient(to bottom, #D8D5CF 1px, transparent 1px)",
-                  backgroundSize: "48px 48px",
-                }}
-                aria-hidden="true"
-              />
-              <div
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(247,245,240,0.85)_0%,rgba(232,221,205,0.25)_75%)]"
-                aria-hidden="true"
-              />
+            <div className="flex h-full min-h-[420px] flex-col overflow-hidden rounded-[26px] border border-soft-gray bg-cream-card sm:min-h-[460px]">
+              <div className="relative flex-1 min-h-[340px] w-full bg-sand-beige/40">
+                <iframe
+                  src={SITE_CONFIG.googleMapsEmbedUrl}
+                  title={`${SITE_CONFIG.brandName} location map`}
+                  className="absolute inset-0 h-full w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              </div>
 
-              <div className="relative z-10 flex max-w-md flex-col items-center">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-soft-gray bg-cream-card px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-walnut">
-                  {UI_COPY.contactPage.mapBadge[locale]}
-                </span>
-
-                <div className="mt-6 flex h-16 w-16 items-center justify-center rounded-full border-4 border-warm-white bg-walnut text-warm-white shadow-lg">
-                  <MapPin className="h-7 w-7" aria-hidden="true" />
+              <div className="flex flex-col items-start justify-between gap-4 border-t border-soft-gray bg-cream-card px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-walnut text-warm-white">
+                    <MapPin className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h2 className="font-serif text-lg font-medium leading-tight text-charcoal">
+                      {UI_COPY.contactPage.mapTitle[locale]}
+                    </h2>
+                    <p className="mt-0.5 text-xs font-medium tracking-wider text-walnut">
+                      {SITE_CONFIG.coordinates}
+                    </p>
+                  </div>
                 </div>
-
-                <h2 className="mt-5 font-serif text-2xl font-medium text-charcoal">
-                  {UI_COPY.contactPage.mapTitle[locale]}
-                </h2>
-                <p className="mt-1 text-xs font-medium tracking-wider text-walnut">
-                  {SITE_CONFIG.coordinates}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-charcoal-soft">
-                  {UI_COPY.contactPage.mapSubtext[locale]}
-                </p>
 
                 <a
                   href={SITE_CONFIG.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-charcoal px-6 py-3 text-sm font-semibold text-warm-white transition-colors hover:bg-walnut"
+                  className="inline-flex shrink-0 items-center gap-2 rounded-full bg-charcoal px-5 py-2.5 text-xs font-semibold text-warm-white transition-colors hover:bg-walnut sm:text-sm"
                 >
                   <Navigation className="h-4 w-4" aria-hidden="true" />
                   <span>{UI_COPY.contactPage.openInMaps[locale]}</span>

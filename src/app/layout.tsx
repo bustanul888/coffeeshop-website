@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { CartDrawer } from "@/components/cart/CartDrawer";
 import { LanguageProvider } from "@/lib/language-context";
+import { CartProvider } from "@/lib/cart-context";
 import "./globals.css";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -55,9 +57,12 @@ export default function RootLayout({
     >
       <body className="flex min-h-screen flex-col bg-warm-white font-sans text-charcoal antialiased">
         <LanguageProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <CartProvider>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <CartDrawer />
+          </CartProvider>
         </LanguageProvider>
       </body>
     </html>
